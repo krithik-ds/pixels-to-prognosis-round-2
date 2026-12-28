@@ -1,0 +1,56 @@
+## Overview
+
+This dataset contains multi-parametric brain MRI scans of glioma patients, with expert tumour segmentations for the training cases. Use it to train your model and to generate predictions for the test cases.
+
+## Files
+
+- `train/`: 457 cases. Each case has four modalities (T1, T1c, T2, FLAIR) and an expert segmentation mask.
+- `test_inputs/`: 115 cases with the four modalities only. The masks are hidden.
+- `train_manifest.csv`: the list of training cases.
+- `test_case_ids.csv`: the IDs of the test cases. Your predictions must cover every ID in this file.
+- `README.md`: file format, naming conventions and folder structure. **Read this first.**
+
+All volumes are 3D NIfTI files of size 240 × 240 × 155 voxels, and the four modalities of each case are co-registered.
+
+## Labels
+
+| Label | Region |
+|---|---|
+| `0` | Background |
+| `1` | Necrotic / non-enhancing tumour core |
+| `2` | Peritumoural edema |
+| `3` | Enhancing tumour |
+
+Evaluation regions: **Whole Tumour (WT)** = 1 + 2 + 3, **Tumour Core (TC)** = 1 + 3, **Enhancing Tumour (ET)** = 3.
+
+## Submission
+
+Your predictions must be one `.nii.gz` mask per test case, with the same dimensions and orientation as the input scans. See **Submission Format** in the **Evaluation** section on the Overview page for the exact requirements.
+
+## Usage Rules
+
+- Train **only** on the training data in this dataset. External data is not allowed.
+- The test inputs may not be used for training in any form.
+- Please do not share the data outside your team while the competition is running, so that all teams compete under the same conditions.
+
+See the **Rules** tab for full details.
+
+## Licence and Attribution
+
+This dataset is licensed under **CC BY-NC 4.0** (https://creativecommons.org/licenses/by-nc/4.0/). It may be used for **non-commercial purposes only**.
+
+It is derived from the BraTS 2023 and BraTS 2024 datasets. Data used were obtained as part of the Brain Tumor Segmentation (BraTS) Challenge project through Synapse ID: syn51156910 (BraTS 2023) and syn53708249 (BraTS 2024).
+
+**Changes made:** a subset of cases was selected, case IDs were anonymised, and some cases were resampled, flipped, cropped or padded to a common 240 × 240 × 155 grid with a unified label scheme.
+
+**Citations:**
+
+BraTS 2023 (adult glioma):
+1. U. Baid et al., "The RSNA-ASNR-MICCAI BraTS 2021 Benchmark on Brain Tumor Segmentation and Radiogenomic Classification", arXiv:2107.02314, 2021.
+2. B. H. Menze, A. Jakab, S. Bauer, J. Kalpathy-Cramer, K. Farahani, J. Kirby, et al., "The Multimodal Brain Tumor Image Segmentation Benchmark (BRATS)", IEEE Transactions on Medical Imaging 34(10), 1993-2024, 2015. DOI: 10.1109/TMI.2014.2377694
+3. S. Bakas, H. Akbari, A. Sotiras, M. Bilello, M. Rozycki, J. S. Kirby, et al., "Advancing The Cancer Genome Atlas glioma MRI collections with expert segmentation labels and radiomic features", Nature Scientific Data 4:170117, 2017. DOI: 10.1038/sdata.2017.117
+4. S. Bakas, H. Akbari, A. Sotiras, M. Bilello, M. Rozycki, J. Kirby, et al., "Segmentation Labels and Radiomic Features for the Pre-operative Scans of the TCGA-GBM collection", The Cancer Imaging Archive, 2017. DOI: 10.7937/K9/TCIA.2017.KLXWJJ1Q
+5. S. Bakas, H. Akbari, A. Sotiras, M. Bilello, M. Rozycki, J. Kirby, et al., "Segmentation Labels and Radiomic Features for the Pre-operative Scans of the TCGA-LGG collection", The Cancer Imaging Archive, 2017. DOI: 10.7937/K9/TCIA.2017.GJQ7R0EF
+
+BraTS 2024 (post-treatment glioma):
+6. M. Correia de Verdier et al., "The 2024 Brain Tumor Segmentation (BraTS) Challenge: Glioma Segmentation on Post-treatment MRI", arXiv:2405.18368, 2024. DOI: 10.48550/arXiv.2405.18368

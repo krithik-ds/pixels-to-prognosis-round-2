@@ -1,0 +1,41 @@
+pipeline_version: 6
+seed: 42
+data:
+  root: /kaggle/input
+  round2_inventory: true
+  n_train: 457
+  n_test: 115
+  crop_pad: 8
+  overlap_warn_threshold: 0.85
+  val_frac: 0.10
+  fast_val_patients: 8
+# Template values below bootstrap the planner. See plan.json after fitting.
+model:
+  channels: null
+  se: true
+  zero_init_norm2: true
+  lambda_nest: 0.1
+  deep_supervision: [1.0,0.5]
+loss:
+  region_weights: {WT: 0.25, TC: 0.25, ET: 0.50}
+  boundary_bce_lambda: 0.5
+  component_weight: 0.08
+  surface_weight: 0.1
+  presence_weight: 0.1
+train:
+  patch: null
+  batch_size: null
+  workers: 2
+
+  lr: 0.0004
+  weight_decay: 0.0001
+  grad_clip: 5.0
+  warmup_frac: 0.05
+  lr_min: 2.0e-6
+
+  total_steps: null
+  sample_probs: {component: 0.35, ET: 0.19, TC: 0.16, WT: 0.15, random: 0.15}
+
+infer:
+  overlap: 0.5
+  gaussian_sigma: 0.125

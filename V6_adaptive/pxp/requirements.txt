@@ -1,0 +1,6 @@
+numpy
+scipy
+nibabel
+PyYAML
+matplotlib
+# Use the runtime's CUDA-matched PyTorch 2.4+
