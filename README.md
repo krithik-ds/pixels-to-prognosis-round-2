@@ -1,5 +1,7 @@
 # Pixels to Prognosis · Round 2
 
+**Team Sprite gng**
+
 For each patient, we had four MRI scans of the same brain. Our task was to draw a 3D map of the tumor, including its core and the part that lights up after contrast.
 
 One of the hardest parts was finding several separate tumors in the same scan. A model can outline the largest one quite well and still miss a smaller one nearby. That problem shaped how we trained and evaluated our model.
